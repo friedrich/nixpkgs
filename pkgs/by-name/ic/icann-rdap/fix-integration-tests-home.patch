@@ -1,0 +1,42 @@
+--- a/icann-rdap-cli/tests/integration/test_jig.rs	2026-02-21 23:54:04
++++ b/icann-rdap-cli/tests/integration/test_jig.rs	2026-02-21 23:54:30
+@@ -132,6 +132,9 @@
+                     .env("RDAP_ALLOW_HTTP", "true")
+                     .env("XDG_CACHE_HOME", self.test_dir.path("cache"))
+                     .env("XDG_CONFIG_HOME", self.test_dir.path("config"));
++                if let Ok(home) = std::env::var("HOME") {
++                    cmd.env("HOME", home);
++                }
+                 cmd
+             }
+             CommandType::RdapTest => {
+@@ -142,6 +145,9 @@
+                     .env("RDAP_TEST_ALLOW_HTTP", "true")
+                     .env("XDG_CACHE_HOME", self.test_dir.path("cache"))
+                     .env("XDG_CONFIG_HOME", self.test_dir.path("config"));
++                if let Ok(home) = std::env::var("HOME") {
++                    cmd.env("HOME", home);
++                }
+                 cmd
+             }
+         };
+@@ -160,6 +166,9 @@
+                     .env("RDAP_LOG", "debug")
+                     .env("XDG_CACHE_HOME", self.test_dir.path("cache"))
+                     .env("XDG_CONFIG_HOME", self.test_dir.path("config"));
++                if let Ok(home) = std::env::var("HOME") {
++                    cmd.env("HOME", home);
++                }
+                 cmd
+             }
+             CommandType::RdapTest => {
+@@ -169,6 +178,9 @@
+                     .env("RDAP_TEST_LOG", "debug")
+                     .env("XDG_CACHE_HOME", self.test_dir.path("cache"))
+                     .env("XDG_CONFIG_HOME", self.test_dir.path("config"));
++                if let Ok(home) = std::env::var("HOME") {
++                    cmd.env("HOME", home);
++                }
+                 cmd
+             }
+         };

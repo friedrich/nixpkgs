@@ -10,23 +10,30 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "icann-rdap";
-  version = "0.0.23";
+  version = "0.0.27";
 
   src = fetchFromGitHub {
     owner = "icann";
     repo = "icann-rdap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1e8r8JkRUokleQnDzxYLClC82R4HXlctNXxfSN3DicY=";
+    hash = "sha256-+q+gKAiFXuzJhTaWJbVvCQI1/9sx9DVl4Le09bqFJPo=";
   };
 
-  cargoHash = "sha256-4PFLQeLMcUYEK2v0dR0EmHUcqtRqZ3UamFVOzUNAPwE=";
+  cargoHash = "sha256-/5tiuASF7DPHbvpe1N3wKMeOn8Rg+taz8yk9YwZeg8o=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ openssl ];
 
   env.OPENSSL_NO_VENDOR = true;
 
-  # https://github.com/icann/icann-rdap/issues/138
+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+    # On macOS, the `directories` crate ignores XDG variables and relies on
+    # HOME.  The integration tests clear the child process environment, so
+    # HOME must be forwarded explicitly.
+    # https://github.com/icann/icann-rdap/issues/138
+    ./fix-integration-tests-home.patch
+  ];
+
   nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
   __darwinAllowLocalNetworking = true;
 
